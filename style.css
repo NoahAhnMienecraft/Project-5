@@ -1,0 +1,799 @@
+/* ===== Base & Theme ===== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0B0E11;
+  --surface: #13171C;
+  --border: #1E252D;
+  --text: #94A3B8;
+  --white: #FFFFFF;
+  --blue: #00D8FF;
+  --red: #F0616D;
+  --amber: #F5B544;
+  --head: "Chakra Petch", system-ui, sans-serif;
+  color-scheme: dark;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px));
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 "Inter", system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 60;
+}
+
+h1, h2, h3, h4, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+small {
+  display: block;
+  font-size: 0.75rem;
+}
+
+strong {
+  color: var(--white);
+}
+
+h1, h2, h3, h4, header a:first-child span, main > section:nth-child(2) ul,
+#how article > span, #check > div > div:nth-of-type(4) > p:nth-child(2), footer span:first-child {
+  font-family: var(--head);
+  color: var(--white);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  margin-top: 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin-top: 1rem;
+}
+
+h4 {
+  font-size: 0.875rem;
+}
+
+/* ===== Minimal Helpers & States ===== */
+
+.hidden {
+  display: none !important;
+}
+
+.blue {
+  color: var(--blue);
+}
+
+.red {
+  color: var(--red);
+}
+
+.amber {
+  color: var(--amber);
+}
+
+.grid {
+  margin-top: 3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+header > div, section > div, footer > div {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.btn, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--blue);
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.btn:hover, button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: 0 0 30px -6px var(--blue);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--white);
+}
+
+.ghost:hover {
+  border-color: rgba(0, 216, 255, 0.6);
+  box-shadow: none;
+}
+
+/* ===== Header ===== */
+
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 14, 17, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+header > div {
+  display: flex;
+  height: 68px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header a:first-child, footer > div > div:first-child > div {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+header a:first-child span {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+header svg, footer svg {
+  height: 2rem;
+  width: auto;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 20;
+  stroke-linejoin: round;
+}
+
+footer svg {
+  height: 2.5rem;
+}
+
+header .btn {
+  padding: 0.5rem 1.25rem;
+}
+
+header nav {
+  display: none;
+  gap: 2rem;
+  font-size: 0.875rem;
+}
+
+header nav a:hover {
+  color: var(--white);
+}
+
+@media (min-width: 768px) {
+  header nav {
+    display: flex;
+  }
+}
+
+/* ===== Hero ===== */
+
+#top {
+  position: relative;
+  overflow: hidden;
+}
+
+#top::before, #top::after, #check > div::before, #start > div::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+#top::before {
+  inset: 0;
+  background-image: linear-gradient(rgba(30, 37, 45, 0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 37, 45, 0.4) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 25%, transparent 75%);
+}
+
+#top::after {
+  left: 50%;
+  top: -120px;
+  width: 900px;
+  height: 520px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(0, 140, 255, 0.18);
+  filter: blur(120px);
+}
+
+#top > div {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+  padding-block: 5rem;
+}
+
+@media (min-width: 1024px) {
+  #top > div {
+    grid-template-columns: 1.1fr 1fr;
+    padding-top: 7rem;
+  }
+}
+
+#top > div > div > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+#top > div > div > span:first-child i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+#top h1 {
+  margin-top: 1.5rem;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  line-height: 1.02;
+}
+
+#top > div > div > p:first-of-type {
+  margin-top: 1.5rem;
+  max-width: 36rem;
+  font-size: 1.125rem;
+}
+
+#top > div > div > div {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#top > div > div > small {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+}
+
+/* Preview Card */
+
+#top aside {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  padding: 0.25rem;
+  box-shadow: 0 30px 80px -30px rgba(0, 216, 255, 0.33);
+}
+
+#top aside > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+}
+
+#top aside > div:first-child i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+#top aside > div:first-child span {
+  margin-left: 0.5rem;
+}
+
+#top aside > div:last-child {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+#top aside article, #check article {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  padding: 1rem;
+}
+
+#top aside article > p {
+  color: var(--white);
+  font-size: 0.875rem;
+}
+
+#top aside article > div {
+  margin-top: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#top aside article > div > div {
+  display: flex;
+  gap: 0.375rem;
+}
+
+#top aside article > div > span {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.dot {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.dot.pending {
+  border-style: dashed;
+}
+
+/* ===== Trust Strip ===== */
+
+main > section:nth-child(2) {
+  border-block: 1px solid var(--border);
+  padding-block: 2.25rem;
+  text-align: center;
+}
+
+main > section:nth-child(2) small {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
+main > section:nth-child(2) ul {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 3rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Sections, Features & How It Works ===== */
+
+#features, #how, #start {
+  padding-block: 6rem;
+}
+
+#check {
+  padding-bottom: 6rem;
+}
+
+#how {
+  border-top: 1px solid var(--border);
+  background: #0E1216;
+}
+
+#features > div > p:first-child, #check > div > p:first-child,
+#how > div > p:first-child, #start > div > p:first-child {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+#features h2 {
+  max-width: 38rem;
+}
+
+@media (min-width: 768px) {
+  #features article:first-child {
+    grid-column: span 2;
+  }
+}
+
+#features article, #how article {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  padding: 1.5rem;
+}
+
+#features article {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#features article:hover {
+  border-color: rgba(0, 216, 255, 0.5);
+  box-shadow: 0 0 40px -14px var(--blue);
+}
+
+#features article p, #how article p {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+#features article div {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  padding: 0.75rem;
+  color: var(--blue);
+}
+
+#features svg, #how svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#how svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+#how article > div {
+  margin-top: 0.5rem;
+  color: var(--blue);
+}
+
+#how article > span {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== Panels (Checker & Waitlist) ===== */
+
+#check > div, #start > div {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 216, 255, 0.4);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  #check > div, #start > div {
+    padding: 3rem;
+  }
+}
+
+#check > div > *, #start > div > * {
+  position: relative;
+}
+
+#check > div::before, #start > div::before {
+  right: -120px;
+  top: -140px;
+  width: 520px;
+  height: 320px;
+  border-radius: 50%;
+  background: rgba(0, 140, 255, 0.18);
+  filter: blur(100px);
+}
+
+/* ===== Live Checker ===== */
+
+#check > div > p:nth-of-type(2) {
+  margin-top: 0.5rem;
+  max-width: 38rem;
+  font-size: 0.875rem;
+}
+
+textarea, input[type="email"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  padding: 1rem;
+  color: var(--white);
+  outline: none;
+}
+
+textarea {
+  margin-top: 1.25rem;
+  resize: vertical;
+}
+
+textarea::placeholder, input::placeholder {
+  color: #64748B;
+}
+
+textarea:focus, input[type="email"]:focus {
+  border-color: var(--blue);
+}
+
+#check > div > div:nth-of-type(1) {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#check > div > div:nth-of-type(1) button {
+  border-color: var(--border);
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.25rem 0.75rem;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+#check > div > div:nth-of-type(1) button:hover {
+  border-color: rgba(0, 216, 255, 0.6);
+  color: var(--white);
+  box-shadow: none;
+}
+
+#check > div > div:nth-of-type(2) {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+#check label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+#check > div > label {
+  margin-top: 1.25rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+
+input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--blue);
+  flex-shrink: 0;
+}
+
+#check > div > label input {
+  margin-top: 0.2rem;
+}
+
+#check > div > div:nth-of-type(3) {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#check > div > div:nth-of-type(3) small {
+  font-size: 0.875rem;
+}
+
+/* Results */
+
+#check > div > div:nth-of-type(4) {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+#check > div > div:nth-of-type(4) > * + * {
+  margin-top: 0.75rem;
+}
+
+#check > div > div:nth-of-type(4) > p:nth-child(2):not(.red) {
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+#check .grid {
+  margin-top: 1.25rem;
+  gap: 0.75rem;
+}
+
+#check article > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#check article p, #check article ul {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+#check article:nth-of-type(1) ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+#check article:nth-of-type(2) li {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+/* ===== Waitlist ===== */
+
+#start > div {
+  text-align: center;
+}
+
+#start > div > p:nth-of-type(2) {
+  margin: 0.75rem auto 0;
+  max-width: 38rem;
+}
+
+#start form {
+  margin: 2rem auto 0;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  #start form {
+    flex-direction: row;
+  }
+}
+
+#start form input {
+  flex: 1;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+#start small {
+  margin-top: 0.75rem;
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+}
+
+#start ul {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+#start li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* ===== Footer ===== */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding-block: 3rem;
+}
+
+footer > div > div:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  footer > div > div:first-child {
+    flex-direction: row;
+  }
+}
+
+footer span:first-child {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+footer small {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
+footer p {
+  max-width: 38rem;
+  font-size: 0.875rem;
+}
+
+footer > div > div:last-child {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+}
+
+footer a:hover {
+  color: var(--white);
+}
